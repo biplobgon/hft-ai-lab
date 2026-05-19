@@ -1,0 +1,113 @@
+# Risk Management Configuration
+# Defines all risk limits, monitoring, and controls
+
+risk_limits:
+  # Absolute P&L limits
+  max_daily_loss_usd: 50000
+  max_hourly_loss_usd: 10000
+  max_drawdown_pct: 20.0
+  
+  # Position limits
+  max_single_position_pct: 10.0
+  max_sector_exposure_pct: 30.0
+  max_leverage: 3.0
+  
+  # Greeks limits (for options strategies)
+  max_delta: 100
+  max_gamma: 10
+  max_vega: 50
+  max_theta: -100
+  
+  # Liquidity constraints
+  max_participation_rate: 0.10  # Don't take > 10% of daily volume
+
+position_sizing:
+  # Kelly criterion settings
+  kelly:
+    enabled: true
+    full_kelly_fraction: 1.0
+    fractional_kelly: 0.25  # Conservative: use 25% of full Kelly
+    
+    # Historical metrics for Kelly calculation
+    estimated_hit_rate: 0.55
+    estimated_payoff_ratio: 1.2
+  
+  # Volatility targeting
+  volatility_targeting:
+    enabled: true
+    target_volatility: 0.15  # 15% annualized
+    lookback_window: 60
+    vol_adjustment_factor: 1.0
+  
+  # Fixed fraction fallback
+  fixed_fraction:
+    enabled: false
+    fraction: 0.02  # 2% per trade
+
+var_calculator:
+  method: "historical"  # parametric, historical, cvar
+  confidence_level: 0.95
+  lookback_days: 252
+  
+  # Reporting
+  report_var_daily: true
+  report_cvar: true
+  report_expected_shortfall: true
+
+monitoring:
+  # Real-time monitoring intervals
+  check_interval_ms: 100
+  
+  # Monitoring metrics
+  track_correlation: true
+  track_drawdown: true
+  track_sector_exposure: true
+  
+  # Alerts
+  alert_on_large_loss: true
+  large_loss_threshold_usd: 25000
+  
+  alert_on_drawdown: true
+  drawdown_threshold_pct: 15.0
+  
+  # Logging
+  log_all_fills: true
+  log_level: "INFO"
+
+rebalancing:
+  # Periodic rebalancing
+  enabled: true
+  frequency: "daily"
+  time: "16:00:00"  # After market close
+  
+  # Correlation-based rebalancing
+  rebalance_on_correlation_change: true
+  correlation_change_threshold: 0.1
+
+circuit_breakers:
+  # Halt trading if conditions met
+  halt_on_max_loss: true
+  halt_on_max_drawdown: true
+  halt_on_high_correlation: true
+  correlation_threshold: 0.95
+  
+  # Recovery time
+  recovery_period_minutes: 30
+
+# Reporting and dashboards
+reporting:
+  daily_report: true
+  hourly_report: true
+  
+  metrics:
+    - current_equity
+    - daily_pnl
+    - unrealized_pnl
+    - var_95
+    - max_drawdown
+    - current_leverage
+    - position_count
+    - sector_exposure
+  
+  output_format: "json"
+  output_dir: "./risk_reports"

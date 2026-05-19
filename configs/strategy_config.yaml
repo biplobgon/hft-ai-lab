@@ -1,0 +1,114 @@
+# HFT Strategy Configuration Example
+# This defines signal parameters, backtesting settings, and execution rules
+
+strategy:
+  name: "pairs_trading_strategy"
+  description: "Kalman-filtered cointegration pairs trading"
+  
+  # Signal configuration
+  signals:
+    - module: "03_alpha_research/stat_arb"
+      signal_type: "pairs"
+      parameters:
+        symbols_pairs:
+          - ["AAPL", "MSFT"]
+          - ["JPM", "BAC"]
+        hedge_beta: 1.0
+        z_score_entry: 2.0
+        z_score_exit: 0.5
+        kalman_process_noise: 0.01
+        kalman_measurement_noise: 0.1
+    
+    - module: "03_alpha_research/momentum"
+      signal_type: "queue_imbalance"
+      parameters:
+        imbalance_threshold: 0.6
+        lookback_bars: 20
+        min_confidence: 0.5
+
+# Backtesting parameters
+backtesting:
+  start_date: "2023-01-01"
+  end_date: "2023-12-31"
+  initial_capital: 1000000
+  
+  # Data source
+  data:
+    source: "parquet"
+    path: "./data/tick_data"
+    symbols: ["AAPL", "MSFT", "JPM", "BAC"]
+  
+  # Execution settings
+  execution:
+    order_type: "MARKET"
+    slippage_bps: 0.5
+    commission_bps: 0.1
+    
+    # Transaction costs
+    transaction_costs:
+      half_spread_bps: 0.5
+      market_impact_coefficient: 0.0001
+      exchange_fee_bps: 0.1
+  
+  # Walk-forward validation
+  walk_forward:
+    enabled: true
+    train_period: 252  # 1 year
+    test_period: 21    # 1 month
+  
+  # Rebalancing
+  rebalance:
+    frequency: "daily"
+    time: "09:30:00"
+
+# Risk management configuration
+risk:
+  position_sizing:
+    method: "kelly"  # kelly, volatility_targeting, fixed_fraction
+    kelly_fraction: 0.25  # Use 25% of full Kelly
+    max_position_pct: 0.10  # Max 10% of capital per position
+    
+  # Limits
+  limits:
+    max_daily_loss_pct: 5.0
+    max_drawdown_pct: 20.0
+    max_hourly_loss_pct: 1.0
+    max_leverage: 3.0
+  
+  # Monitoring
+  monitoring:
+    var_confidence: 0.95
+    var_lookback: 252
+    correlation_window: 60
+    
+  # Hard stops
+  hard_stops:
+    enabled: true
+    daily_loss_trigger: true
+    drawdown_trigger: true
+
+# Portfolio configuration
+portfolio:
+  symbols: ["AAPL", "MSFT", "JPM", "BAC"]
+  
+  # Correlation monitoring
+  max_correlation: 0.8  # Warn if correlation > 0.8
+  
+  # Sector limits
+  sector_limits:
+    technology: 0.4
+    financials: 0.3
+
+# Performance reporting
+reporting:
+  output_dir: "./results"
+  metrics:
+    - sharpe_ratio
+    - calmar_ratio
+    - max_drawdown
+    - hit_rate
+    - turnover
+    - capacity
+  
+  frequency: "daily"
+  format: "csv"

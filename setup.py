@@ -14,7 +14,7 @@ setup(
     long_description=long_description,
     long_description_content_type="text/markdown",
     url="https://github.com/yourusername/hft-ai-lab",
-    packages=find_packages(),
+    packages=find_packages(include=["hft_ai_lab", "hft_ai_lab.*"]),
     classifiers=[
         "Development Status :: 3 - Alpha",
         "Intended Audience :: Financial and Insurance Industry",

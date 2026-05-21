@@ -45,7 +45,7 @@ jobs:
     
     - name: Run unit tests
       run: |
-        pytest tests/ -v --cov=hft_ai_lab --cov-report=xml --cov-report=term-missing
+        pytest tests/ -v --cov=hft_ai_lab --cov-report=xml --cov-report=term-missing --cov-config=.coveragerc
     
     - name: Upload coverage to Codecov
       uses: codecov/codecov-action@v3

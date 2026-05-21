@@ -1,0 +1,20 @@
+# Development dependencies
+# Install with: pip install -r requirements-dev.txt
+
+# Include base dependencies
+-r requirements-base.txt
+
+# Testing & Code Quality
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+pytest-benchmark>=4.0.0
+black>=23.9.0
+flake8>=6.1.0
+mypy>=1.5.0
+pylint>=2.17.0
+
+# Performance & Profiling
+line-profiler>=4.1.0
+memory-profiler>=0.61.0
+py-spy>=0.3.0

@@ -1,0 +1,7 @@
+# Optional dependencies
+# Install with: pip install -r requirements-optional.txt
+
+# Data providers (install as needed for your data source)
+alpaca-trade-api>=2.1.0
+polygon-api-client>=3.0.0
+ccxt>=2.90.0

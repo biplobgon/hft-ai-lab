@@ -10,8 +10,10 @@ help:
 	@echo "==============================="
 	@echo ""
 	@echo "Setup & Installation:"
-	@echo "  make install          Install dependencies (dev + all extras)"
-	@echo "  make install-dev      Install only dev dependencies"
+	@echo "  make install          Install dev dependencies (base + dev + extras)"
+	@echo "  make install-base     Install only base/runtime dependencies"
+	@echo "  make install-dev      Install base + dev/testing dependencies"
+	@echo "  make install-all      Install everything (base + dev + profile + data)"
 	@echo ""
 	@echo "Testing & Quality:"
 	@echo "  make test             Run all tests with coverage"
@@ -36,7 +38,13 @@ install:
 	pip install -e ".[dev,profile,data]"
 
 install-dev:
-	pip install -e ".[dev]"
+	pip install -r requirements-dev.txt -e "."
+
+install-base:
+	pip install -r requirements-base.txt -e "."
+
+install-all:
+	pip install -r requirements.txt -e ".[dev,profile,data]"
 
 test:
 	pytest tests/ -v --cov=hft_ai_lab --cov-report=html --cov-report=term-missing

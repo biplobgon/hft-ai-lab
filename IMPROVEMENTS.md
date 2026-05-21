@@ -19,17 +19,22 @@
 
 ### 2. Align dependencies between requirements.txt and setup.py
 
-**Issue:**
-- `requirements.txt` includes `ts-kalman`, `protobuf`, `msgpack`, `python-dotenv`, `requests` but `setup.py` does not
-- `setup.py` includes `websockets` and `click`, but `requirements.txt` comments them out as optional
-- Discrepancy between two dependency sources
+**Status: COMPLETED**
 
-**Recommendation:**
-- Keep one source of truth or clearly separate `requirements.txt` into:
-  - `requirements-base.txt` — core dependencies
-  - `requirements-dev.txt` — development/testing
-  - `requirements-optional.txt` — data providers, profiling tools
-- Or: Make `setup.py` the single source and generate `requirements.txt` from it using `pip-tools`
+~~Issue:~~
+~~requirements.txt includes ts-kalman, protobuf, msgpack, python-dotenv, requests but setup.py does not~~
+~~setup.py includes websockets and click, but requirements.txt comments them out as optional~~
+~~Discrepancy between two dependency sources~~
+
+**Solution Applied:**
+- Added missing dependencies to `setup.py` install_requires: ts-kalman, protobuf, msgpack, python-dotenv, requests
+- Added `pytest-benchmark>=4.0.0` to `extras_require["dev"]` (was missing but referenced in tests)
+- Created `requirements-base.txt` — runtime dependencies only
+- Created `requirements-dev.txt` — base + dev/testing tools
+- Created `requirements-optional.txt` — data providers (alpaca, polygon, ccxt)
+- Updated `requirements.txt` to include all and document the modular structure
+- Updated `Makefile` with new install targets: `install-base`, `install-dev`, `install-all`
+- Created `DEPENDENCY_ALIGNMENT.md` documenting the structure and mapping
 
 ---
 
@@ -129,7 +134,7 @@
 | Priority | Item | Effort | Impact |
 |----------|------|--------|--------|
 | 1 | ✅ Package naming fix | Low | High |
-| 2 | Align dependencies (req.txt vs setup.py) | Low | High |
+| 2 | ✅ Align dependencies (req.txt vs setup.py) | Low | High |
 | 3 | Fix CI/Makefile missing test paths | Low | High |
 | 4 | Add pytest-benchmark dependency | Low | Medium |
 | 5 | Update README & metadata | Low | Medium |
@@ -142,9 +147,9 @@
 
 1. **Short-term (this week):**
    - [x] Fix package naming (DONE)
-   - [ ] Align dependencies between files
+   - [x] Align dependencies between files (DONE)
    - [ ] Remove/fix stale CI test paths
-   - [ ] Add pytest-benchmark to dev deps
+   - [x] Add pytest-benchmark to dev deps (DONE)
    - [ ] Update README with correct metadata & Windows quickstart
 
 2. **Medium-term (next sprint):**
